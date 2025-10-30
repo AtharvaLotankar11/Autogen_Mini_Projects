@@ -1,0 +1,7 @@
+pyautogen
+autogen-ext[groq]
+python-dotenv
+groq
+firebase-admin
+jsbeautifier
+flask

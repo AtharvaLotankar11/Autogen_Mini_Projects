@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI Projects | Atharva Lotankar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-sun sun-icon"></i>
+        <i class="fas fa-moon moon-icon"></i>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🤖</span>
+                    <h1>Agentic AI Projects</h1>
+                </div>
+                <div class="header-subtitle">
+                    <p>Exploring the Future of Autonomous AI Systems</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Welcome to the AI Laboratory</h2>
+                <p class="hero-description">
+                    Discover cutting-edge AI projects showcasing autonomous agents, 
+                    multi-agent systems, and advanced reasoning capabilities.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">{{ projects|length }}</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Categories</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Possibilities</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h3>Featured Projects</h3>
+                <p>Click on any project card to explore and run the AI system</p>
+            </div>
+            
+            <div class="projects-grid">
+                {% for project_id, project in projects.items() %}
+                <div class="project-card" data-project="{{ project_id }}">
+                    <div class="card-header">
+                        <div class="card-icon">{{ project.icon }}</div>
+                        <div class="card-category">{{ project.category }}</div>
+                    </div>
+                    <div class="card-content">
+                        <h4 class="card-title">{{ project.title }}</h4>
+                        <p class="card-description">{{ project.description }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="run-btn" onclick="runProject('{{ project_id }}')">
+                            <i class="fas fa-play"></i>
+                            <span>Run Project</span>
+                        </button>
+                        <div class="card-status" id="status-{{ project_id }}"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Output Modal -->
+    <div class="modal" id="outputModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="modalTitle">Project Output</h4>
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="output-container">
+                    <pre id="outputContent"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-identity">
+                        <p class="copyright">&copy; <span class="name-highlight">Atharva Lotankar</span></p>
+                        <div class="role-container">
+                            <span class="role-badge">Intern in Agentic AI</span>
+                            <span class="institution-badge">VESIT</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://linkedin.com/in/atharva-lotankar-51824537b" target="_blank" class="linkedin-link">
+                            <i class="fab fa-linkedin"></i>
+                            <span>Connect on LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-tech">
+                    <p>Built with <span class="tech-highlight">Flask</span>, <span class="tech-highlight">AutoGen</span> & Modern Web Technologies</p>
+                    <div class="footer-quote">
+                        <i class="fas fa-quote-left"></i>
+                        <span>"Pioneering the future of autonomous AI systems"</span>
+                        <i class="fas fa-quote-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
